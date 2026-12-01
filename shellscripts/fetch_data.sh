@@ -10,5 +10,9 @@ mv ./kb-data-main/data/ .
 rm main.zip
 rm -rf ./kb-data-main
 
+rm data/indices/listperson.xml
+mv data/indices/enriched_listperson.xml data/indices/listperson.xml
+
+
 echo "fetch imprint"
 ./shellscripts/dl_imprint.sh
