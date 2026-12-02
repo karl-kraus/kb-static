@@ -56,6 +56,8 @@
                             <thead>
                                 <tr>
                                     <th scope="col" >Name</th>
+                                    <th scope="col" >Tätigkeiten</th>
+                                    <th scope="col" >Geschlecht</th>
                                     <th scope="col" >Werke</th>
                                     <th scope="col" data-dt-visible="false">ID</th>
                                 </tr>
@@ -76,6 +78,12 @@
                                                 </xsl:attribute>
                                                 <xsl:value-of select="$label"/>
                                             </a>
+                                        </td>
+                                        <td>
+                                            <xsl:value-of select="string-join(.//tei:occupation, '; ')"/>
+                                        </td>
+                                        <td>
+                                            <xsl:value-of select="./tei:sex"/>
                                         </td>
                                         <td>
                                             <xsl:choose>
