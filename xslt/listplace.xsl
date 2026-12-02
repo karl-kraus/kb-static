@@ -66,6 +66,8 @@
                                 <tr>
                                     <th scope="col">Ortsname</th>
                                     <th scope="col">Erwähnungen</th>
+                                    <th scope="col" data-dt-visible="false">Geburtsort von</th>
+                                    <th scope="col" data-dt-visible="false">Sterbeort von</th>
                                     <th scope="col">lat</th>
                                     <th scope="col">lng</th>
                                     <th scope="col" data-dt-visible="false">ID</th>
@@ -84,6 +86,14 @@
                                         </td>
                                         <td>
                                             <xsl:value-of select="data(.//tei:listBibl[1]/@n)"/>
+                                        </td>
+                                        <td>
+                                            <ul>
+                                                <xsl:value-of select="string-join(.//tei:listPerson[@type='born_in']/tei:person/tei:persName/text(), '; ')"/>
+                                            </ul>
+                                        </td>
+                                        <td>
+                                            <xsl:value-of select="string-join(.//tei:listPerson[@type='died_in']/tei:person/tei:persName/text(), '; ')"/>
                                         </td>
                                         <td>
                                             <xsl:choose>

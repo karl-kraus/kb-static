@@ -381,6 +381,29 @@
                     </dd>
                 </xsl:for-each>
             </xsl:if>
+            
+            <xsl:if test=".//tei:listPerson[@type='born_in']">
+                <dt>Geburtsort von</dt>
+                <xsl:for-each select=".//tei:listPerson[@type='born_in']/tei:person">
+                    <dd>
+                        <a href="{replace(@corresp, '#', '')||'.html'}">
+                            <xsl:value-of select="./tei:persName"/>
+                        </a>
+                    </dd>
+                </xsl:for-each>
+            </xsl:if>
+            
+            <xsl:if test=".//tei:listPerson[@type='died_in']">
+                <dt>Sterbeort von</dt>
+                <xsl:for-each select=".//tei:listPerson[@type='died_in']/tei:person">
+                    <dd>
+                        <a href="{replace(@corresp, '#', '')||'.html'}">
+                            <xsl:value-of select="./tei:persName"/>
+                        </a>
+                    </dd>
+                </xsl:for-each>
+                
+            </xsl:if>
         </dl>
     </xsl:template>
 </xsl:stylesheet>
