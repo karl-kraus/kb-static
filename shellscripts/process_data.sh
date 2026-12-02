@@ -1,5 +1,6 @@
 # bin/bash
 uv run pyscripts/check_files.py
+uv run pyscripts/settlements_to_listplace.py
 uv run pyscripts/add_categories.py
 uv run pyscripts/next_prev.py
 uv run pyscripts/split_to_files.py
