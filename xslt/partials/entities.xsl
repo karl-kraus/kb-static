@@ -263,17 +263,37 @@
     <xsl:template match="tei:person" name="person_detail">
 
         <dl>
+            <xsl:if test="./tei:occupation">
+                <dt>Tätigkeiten</dt>
+                <xsl:for-each select="./tei:occupation">
+                    <dd><a href="{./@key}"><xsl:value-of select="."/></a></dd>
+                </xsl:for-each>
+            </xsl:if>
             <xsl:if test="./tei:birth/tei:date">
-                <dt>Geburtsdatum</dt>
+                <dt>geboren</dt>
                 <dd>
                     <xsl:value-of select="./tei:birth/tei:date"/>
                 </dd>
+                <xsl:if test="./tei:birth/tei:settlement">
+                    <dd>
+                        <a href="{replace(./tei:birth/tei:settlement[1]/@key, '#', '')||'.html'}">
+                            <xsl:value-of select="./tei:birth/tei:settlement[1]/tei:placeName"></xsl:value-of>
+                        </a>
+                    </dd>
+                </xsl:if>
             </xsl:if>
             <xsl:if test="./tei:death/tei:date">
-                <dt>Sterbedatum</dt>
+                <dt>gestorben</dt>
                 <dd>
                     <xsl:value-of select="./tei:death/tei:date"/>
                 </dd>
+                <xsl:if test="./tei:death/tei:settlement">
+                    <dd>
+                        <a href="{replace(./tei:death/tei:settlement/@key, '#', '')||'.html'}">
+                            <xsl:value-of select="./tei:death/tei:settlement/tei:placeName"></xsl:value-of>
+                        </a>
+                    </dd>
+                </xsl:if>
             </xsl:if>
             <xsl:if test="./tei:idno">
                 <dt>Identifiers</dt>
