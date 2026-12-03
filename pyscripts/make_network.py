@@ -8,7 +8,7 @@ from acdh_tei_pyutils.utils import (
     extract_fulltext,
     get_xmlid,
 )
-from config import HTML_DATA_DIR, LISTBIBL
+from config import HTML_DATA_DIR, LISTBIBL, LISTPERSON
 
 os.makedirs(HTML_DATA_DIR, exist_ok=True)
 out_file = os.path.join(HTML_DATA_DIR, "network.json")
@@ -56,6 +56,21 @@ for x in doc.any_xpath(".//tei:bibl[@xml:id]"):
         if item_id not in check_duplicates:
             nodes.append({"id": item_id, "label": extract_fulltext(y), "type": "org"})
             edges.append((bibl_id, item_id))
+
+doc = TeiReader(LISTPERSON)
+ids = [x["id"] for x in nodes]
+for x in doc.any_xpath(".//tei:person[.//tei:settlement]"):
+    person_id = get_xmlid(x)
+    if person_id not in ids:
+        ids.append(person_id)
+        nodes.append({"id": person_id, "label": x.attrib["n"], "type": "author"})
+    for settlement in any_xpath(x, ".//tei:settlement"):
+        place_id = check_for_hash(settlement.attrib["key"])
+        label = any_xpath(settlement, "./tei:placeName")[0].text
+        if place_id not in ids:
+            ids.append(place_id)
+            nodes.append({"id": place_id, "label": label, "type": "place"})
+        edges.append([person_id, place_id])
 
 graph["nodes"] = nodes
 graph["edges"] = edges

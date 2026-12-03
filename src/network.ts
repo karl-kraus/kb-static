@@ -19,6 +19,13 @@ const colors: Record<string, string> = {
     "place": "#9333ea",
     "org": "#db2777"
 }
+const typeLabels: Record<string, string> = {
+    "year": "Jahr",
+    "bibl": "Bibliographie",
+    "author": "Autor",
+    "place": "Ort",
+    "org": "Organisation"
+}
 const forceAtlas2TimeOut = 5000
 const allNodesByType = new Map<string, typeof data.nodes>();
 for (const node of data.nodes) {
@@ -29,6 +36,18 @@ for (const node of data.nodes) {
 
 graph_container.style.height = "70vh";
 graph_container.style.width = "100%";
+graph_container.style.position = "relative";
+
+const loadingOverlay = document.createElement("div");
+loadingOverlay.classList.add("d-none", "align-items-center", "justify-content-center", "flex-column");
+loadingOverlay.style.cssText = "position:absolute;inset:0;z-index:10;background:rgba(255,255,255,0.6);";
+loadingOverlay.innerHTML = '<div class="spinner-border" role="status"></div><div class="mt-2">Netzwerk wird aktualisiert …</div>';
+graph_container.append(loadingOverlay);
+
+const setLoading = (loading: boolean) => {
+    loadingOverlay.classList.toggle("d-none", !loading);
+    loadingOverlay.classList.toggle("d-flex", loading);
+};
 for (const node of data.nodes) {
     if (graph.hasNode(node.id)) continue;
     graph.addNode(node.id, {
@@ -36,6 +55,7 @@ for (const node of data.nodes) {
         x: Math.random(),
         y: Math.random(),
         color: colors[node.type],
+        nodeType: node.type,
     });
 }
 
@@ -98,14 +118,75 @@ const rerunForceAtlasLayout = (durationMs = 5000) => {
 };
 
 rerunForceAtlasLayout();
-new Sigma(graph, graph_container);
+let searchQuery = "";
+const searchTypes = new Set<string>(Object.keys(colors));
+const matchesSearch = (node: string) => {
+    if (!searchTypes.has(graph.getNodeAttribute(node, "nodeType"))) return false;
+    const label = graph.getNodeAttribute(node, "label");
+    return typeof label === "string" && label.toLowerCase().includes(searchQuery);
+};
+
+const renderer = new Sigma(graph, graph_container, {
+    nodeReducer: (node, attrs) => {
+        if (!searchQuery) return attrs;
+        if (matchesSearch(node)) {
+            return { ...attrs, highlighted: true, forceLabel: true, zIndex: 1 };
+        }
+        return { ...attrs, color: "#e5e7eb", label: null, zIndex: 0 };
+    },
+    edgeReducer: (edge, attrs) => {
+        if (!searchQuery) return attrs;
+        const [source, target] = graph.extremities(edge);
+        if (matchesSearch(source) || matchesSearch(target)) {
+            return { ...attrs, color: "#ef4444", size: 2, zIndex: 1 };
+        }
+        return { ...attrs, color: "#f3f4f6", zIndex: 0 };
+    },
+});
 
 let legendDiv = document.getElementById("legendDiv");
 if (!(legendDiv instanceof HTMLElement)) {
     throw new Error("Element #legendDiv not found");
 }
 
-const setTypeVisibility = (type: string, visible: boolean) => {
+// Legend and search float over the right edge of the graph and fade out to the right
+const graphCol = graph_container.parentElement;
+graphCol?.classList.replace("col-md-10", "col-md-12");
+legendDiv.classList.remove("col-md-2");
+legendDiv.style.cssText = "position:absolute;top:0;right:0;z-index:5;width:220px;max-height:100%;overflow-y:auto;padding:0 12px 12px;background:rgba(255,255,255,0.85);border-radius:0 0 0 .5rem;transition:opacity .3s ease,transform .3s ease;";
+graph_container.append(legendDiv);
+
+const setLegendVisible = (visible: boolean) => {
+    legendDiv.style.opacity = visible ? "1" : "0";
+    legendDiv.style.transform = visible ? "translateX(0)" : "translateX(100%)";
+    legendDiv.style.pointerEvents = visible ? "auto" : "none";
+    legendToggle.textContent = visible ? "Legende ausblenden" : "Legende einblenden";
+};
+
+const toolbar = document.createElement("div");
+toolbar.style.cssText = "position:absolute;bottom:8px;left:0;right:0;z-index:5;display:flex;gap:6px;justify-content:center;pointer-events:none;";
+const fitButton = document.createElement("button");
+fitButton.type = "button";
+fitButton.classList.add("btn", "btn-sm", "btn-primary");
+fitButton.textContent = "Ansicht anpassen";
+fitButton.addEventListener("click", () => {
+    renderer.getCamera().animatedReset({ duration: 300 });
+});
+const legendToggle = document.createElement("button");
+legendToggle.type = "button";
+legendToggle.classList.add("btn", "btn-sm", "btn-primary");
+let legendVisible = true;
+legendToggle.addEventListener("click", () => {
+    legendVisible = !legendVisible;
+    setLegendVisible(legendVisible);
+});
+fitButton.style.pointerEvents = "auto";
+legendToggle.style.pointerEvents = "auto";
+toolbar.append(fitButton, legendToggle);
+graph_container.append(toolbar);
+setLegendVisible(true);
+
+const applyTypeVisibility = (type: string, visible: boolean) => {
     const nodesOfType = allNodesByType.get(type) ?? [];
 
     if (!visible) {
@@ -126,6 +207,7 @@ const setTypeVisibility = (type: string, visible: boolean) => {
             x: Math.random(),
             y: Math.random(),
             color: colors[node.type],
+            nodeType: node.type,
         });
     }
 
@@ -139,9 +221,17 @@ const setTypeVisibility = (type: string, visible: boolean) => {
     rerunForceAtlasLayout(forceAtlas2TimeOut);
 };
 
+const setTypeVisibility = (type: string, visible: boolean) => {
+    setLoading(true);
+    // let the browser paint the overlay before the blocking graph update
+    requestAnimationFrame(() => setTimeout(() => {
+        applyTypeVisibility(type, visible);
+        setLoading(false);
+    }, 0));
+};
 
 for (const [nodeType, nodeColor] of Object.entries(colors)) {
-    if (nodeType != 'bibl'){
+   
         let radioDiv = document.createElement("div");
     legendDiv.append(radioDiv)
     radioDiv.classList.add("form-check", "form-switch")
@@ -157,12 +247,43 @@ for (const [nodeType, nodeColor] of Object.entries(colors)) {
 
     let legendInputLabel = document.createElement("label")
     radioDiv.append(legendInputLabel)
-    legendInputLabel.textContent = `${nodeType}`
+    legendInputLabel.textContent = typeLabels[nodeType] ?? nodeType
     legendInputLabel.id = `label-input-${nodeType}`
     legendInputLabel.htmlFor = `input-${nodeType}`
     legendInputLabel.style.color = nodeColor
 
-    }
     
     
 }
+
+const searchInput = document.createElement("input");
+searchInput.type = "search";
+searchInput.id = "network-search";
+searchInput.placeholder = "Labels durchsuchen …";
+searchInput.classList.add("form-control", "mb-3");
+searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value.trim().toLowerCase();
+    renderer.refresh();
+});
+legendDiv.append(searchInput);
+
+const searchTypeSelect = document.createElement("select");
+searchTypeSelect.multiple = true;
+searchTypeSelect.size = Object.keys(colors).length;
+searchTypeSelect.id = "network-search-types";
+searchTypeSelect.classList.add("form-select", "mb-3");
+searchTypeSelect.title = "Knotentypen durchsuchen";
+for (const [nodeType, nodeColor] of Object.entries(colors)) {
+    const option = document.createElement("option");
+    option.value = nodeType;
+    option.textContent = typeLabels[nodeType] ?? nodeType;
+    option.style.color = nodeColor;
+    option.selected = true;
+    searchTypeSelect.append(option);
+}
+searchTypeSelect.addEventListener("change", () => {
+    searchTypes.clear();
+    for (const option of Array.from(searchTypeSelect.selectedOptions)) searchTypes.add(option.value);
+    renderer.refresh();
+});
+legendDiv.append(searchTypeSelect);
