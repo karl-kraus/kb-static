@@ -3,6 +3,7 @@ import authorsPerDecade from './data/authors-decade.json'
 import biblPerPlaces from './data/bibl-per-place.json'
 import biblPerYears from './data/bibl-per-year.json'
 import biblPerOrgs from './data/bibl-per-org.json'
+import authorGender from './data/author-gender.json'
 import Chart from 'chart.js/auto';
 import zoomPlugin from 'chartjs-plugin-zoom';
 
@@ -32,9 +33,11 @@ const data: Record<string, ChartPayload> = {
     biblPerYears,
     biblPerOrgs,
     authorsPerDecade,
+    authorGender,
 };
 const titles: Record<string, string> = {
-    biblPerAuthors: "Anzahl der Texte pro Autor",
+    authorGender: "Geschlechterverteilung der Autor*innen",
+    biblPerAuthors: "Anzahl der Texte pro Autor*in",
     biblPerPlaces: "Anzahl der Texte pro Ort",
     biblPerYears: "Anzahl der Texte pro Jahr",
     biblPerOrgs: "Anzahl der Texte pro Verlag",
@@ -46,13 +49,30 @@ for (const [x, cur_data] of Object.entries(data)) {
     let canvas = document.createElement('canvas')
     canvas.id = x
     let heading = document.createElement('h2')
+    heading.id = `${x}-heading`
     heading.textContent = titles[x]
     heading.classList.add(...h2_classes)
+    let headingLink = document.createElement('a')
+    headingLink.href = `#${heading.id}`
+    headingLink.classList.add('text-muted', 'text-decoration-none', 'ms-2')
+    headingLink.setAttribute('aria-label', `Link zu ${titles[x]}`)
+    headingLink.title = `Link zu ${titles[x]}`
+    let linkIcon = document.createElement('i')
+    linkIcon.classList.add('bi', 'bi-link-45deg')
+    linkIcon.setAttribute('aria-hidden', 'true')
+    headingLink.append(linkIcon)
+    heading.append(headingLink)
     let button = document.createElement('button')
     button.textContent = "Zoom zurücksetzen"
     button.id = `${x}-resetButton`
     button.classList.add(...button_classes)
     container.append(heading)
+    if (x === 'authorGender') {
+        let note = document.createElement('p')
+        note.textContent = 'Die biographischen Daten stammen aus der GND'
+        note.classList.add('text-center')
+        container.append(note)
+    }
     container.append(button)
     container.append(canvas)
     const datasets = x === 'authorsPerDecade'
@@ -62,7 +82,7 @@ for (const [x, cur_data] of Object.entries(data)) {
         }))
         : [
             {
-                label: 'Texte',
+                label: x === 'authorGender' ? 'Personen' : 'Texte',
                 data: (cur_data as SimpleChartPayload).data,
             },
         ]

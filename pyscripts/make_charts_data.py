@@ -1,5 +1,6 @@
 import json
 import os
+from collections import defaultdict
 
 from acdh_tei_pyutils.tei import TeiReader
 from acdh_tei_pyutils.utils import any_xpath, make_entity_label
@@ -114,5 +115,17 @@ for author_label, decade_data in data.items():
     )
 
 payload = {"labels": decades, "data": dataset}
+with open(output_file, "w", encoding="utf-8") as fp:
+    json.dump(payload, fp, ensure_ascii=False)
+
+
+output_file = os.path.join(HTML_DATA_DIR, "author-gender.json")
+print(f"generating {output_file}")
+dataset = defaultdict(int)
+listperson = TeiReader(LISTPERSON)
+for x in listperson.any_xpath(".//tei:sex"):
+    dataset[x.text] += 1
+
+payload = {"labels": list(dataset.keys()), "data": list(dataset.values())}
 with open(output_file, "w", encoding="utf-8") as fp:
     json.dump(payload, fp, ensure_ascii=False)
