@@ -287,3 +287,15 @@ searchTypeSelect.addEventListener("change", () => {
     renderer.refresh();
 });
 legendDiv.append(searchTypeSelect);
+
+const heading = document.querySelector("h1");
+if (heading) {
+    heading.classList.add("text-center");
+    const downloadLink = document.createElement("a");
+    downloadLink.href = URL.createObjectURL(new Blob([JSON.stringify(data)], { type: "application/json" }));
+    downloadLink.download = "network.json";
+    downloadLink.title = "Netzwerkdaten herunterladen (JSON)";
+    downloadLink.classList.add("ms-2", "fs-5");
+    downloadLink.innerHTML = '<i class="bi bi-download"></i><span class="visually-hidden">Netzwerkdaten herunterladen</span>';
+    heading.append(downloadLink);
+}
