@@ -50,7 +50,7 @@
                                <div id="visContainer"/>
                            </div>
                            <div class="col-md-2" id="legendDiv">
-                               <h2 class="pt-2 text-center">Legende</h2>
+                               <h2 class="text-center">Legende</h2>
                            </div>
                        </div>
                        <div class="text-center p-4">
