@@ -51,7 +51,7 @@
                     </nav>
                     <div class="container">                        
                         <h1 class="display-5 text-center"><xsl:value-of select="$doc_title"/></h1>
-                        <div class="small text-center p-2">Die Links zu den Porträtbildern wurden von der<a href="https://www.dnb.de/DE/Professionell/Standardisierung/GND/gnd_node.html">Gemeinsamen Normdatei (GND)</a> übernommen. Sämtliche Bilder stammen von <a href="https://commons.wikimedia.org/wiki/Main_Page">Wikimedia Commons</a></div>
+                        <div class="small text-center p-2">Die Links zu den Porträtbildern wurden von der <a href="https://www.dnb.de/DE/Professionell/Standardisierung/GND/gnd_node.html">Gemeinsamen Normdatei (GND)</a> übernommen. Sämtliche Bilder stammen von <a href="https://commons.wikimedia.org/wiki/Main_Page">Wikimedia Commons</a></div>
                         <div>
                             <div>
                                 
