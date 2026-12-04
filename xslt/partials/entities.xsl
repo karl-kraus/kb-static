@@ -331,7 +331,7 @@
                         <figure class="figure">
                             <img src="{./tei:figure/tei:graphic/@url}"
                                 class="d-block mx-lg-auto img-fluid"
-                                alt="{'Porträt'||@n}" width="400" height="600"
+                                alt="{'Porträt '||@n}" width="400" height="600"
                                 loading="lazy"/>
                             <figcaption class="pt-3 figure-caption"><xsl:value-of select="./tei:figure/tei:ab[@type='publisher']"/></figcaption>
                         </figure>
