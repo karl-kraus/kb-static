@@ -61,6 +61,7 @@
                                     <th scope="col" >Tätigkeiten</th>
                                     <th scope="col" >Geschlecht</th>
                                     <th scope="col" >Werke</th>
+                                    <th scope="col" data-dt-visible="false" data-dt-search="list">Bild</th>
                                     <th scope="col" data-dt-visible="false">ID</th>
                                 </tr>
                             </thead>
@@ -95,6 +96,16 @@
                                                 <xsl:otherwise>0</xsl:otherwise>
                                             </xsl:choose>
                                             
+                                        </td>
+                                        <td>
+                                            <xsl:choose>
+                                                <xsl:when test="./tei:figure">
+                                                    <i class="bi bi-check2 text-success" aria-hidden="true"><span class="visually-hidden">Bild vorhanden</span></i>
+                                                </xsl:when>
+                                                <xsl:otherwise>
+                                                    <i class="bi bi-x-lg text-danger" aria-hidden="true"><span class="visually-hidden">Kein Bild vorhanden</span></i>
+                                                </xsl:otherwise>
+                                            </xsl:choose>
                                         </td>
                                         <td>
                                             <xsl:value-of select="$id"/>

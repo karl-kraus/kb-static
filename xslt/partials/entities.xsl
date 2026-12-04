@@ -261,67 +261,89 @@
     </xsl:template>
 
     <xsl:template match="tei:person" name="person_detail">
-        <dl>
-            <xsl:if test="./tei:occupation">
-                <dt>Tätigkeiten</dt>
-                <xsl:for-each select="./tei:occupation">
-                    <dd><a href="{./@key}"><xsl:value-of select="."/></a></dd>
-                </xsl:for-each>
-            </xsl:if>
-            <xsl:if test="./tei:birth/tei:date">
-                <dt>geboren</dt>
-                <dd>
-                    <xsl:value-of select="./tei:birth/tei:date"/>
-                </dd>
-                <xsl:if test="./tei:birth/tei:settlement">
-                    <dd>
-                        <a href="{replace(./tei:birth/tei:settlement[1]/@key, '#', '')||'.html'}">
-                            <xsl:value-of select="./tei:birth/tei:settlement[1]/tei:placeName"></xsl:value-of>
-                        </a>
-                    </dd>
-                </xsl:if>
-            </xsl:if>
-            <xsl:if test="./tei:death/tei:date">
-                <dt>gestorben</dt>
-                <dd>
-                    <xsl:value-of select="./tei:death/tei:date"/>
-                </dd>
-                <xsl:if test="./tei:death/tei:settlement">
-                    <dd>
-                        <a href="{replace(./tei:death/tei:settlement/@key, '#', '')||'.html'}">
-                            <xsl:value-of select="./tei:death/tei:settlement/tei:placeName"></xsl:value-of>
-                        </a>
-                    </dd>
-                </xsl:if>
-            </xsl:if>
-            <xsl:if test="./tei:idno">
-                <dt>Identifiers</dt>
-                <xsl:for-each select="./tei:idno">
-                    <dd>
-                        <xsl:choose>
-                            <xsl:when test="starts-with(./text(), 'http')">
-                                <a href="{./text()}">
-                                    <xsl:value-of select="."/>
+        <div class="row flex-lg-row">
+            <div class="col-lg-6">
+                <dl>
+                    <xsl:if test="./tei:occupation">
+                        <dt>Tätigkeiten</dt>
+                        <xsl:for-each select="./tei:occupation">
+                            <dd><a href="{./@key}"><xsl:value-of select="."/></a></dd>
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="./tei:birth/tei:date">
+                        <dt>geboren</dt>
+                        <dd>
+                            <xsl:value-of select="./tei:birth/tei:date"/>
+                        </dd>
+                        <xsl:if test="./tei:birth/tei:settlement">
+                            <dd>
+                                <a href="{replace(./tei:birth/tei:settlement[1]/@key, '#', '')||'.html'}">
+                                    <xsl:value-of select="./tei:birth/tei:settlement[1]/tei:placeName"></xsl:value-of>
                                 </a>
-                            </xsl:when>
-                            <xsl:otherwise>
-                                <xsl:value-of select="."/>
-                            </xsl:otherwise>
-                        </xsl:choose>
-                    </dd>
-                </xsl:for-each>
-            </xsl:if>
-            <xsl:if test="./tei:listBibl/tei:bibl">
-                <dt>Autor*in von Werken</dt>
-                <xsl:for-each select="./tei:listBibl/tei:bibl[@corresp]">
-                    <dd>
-                        <a href="{replace(@corresp, '#', '')||'.html'}">
-                        <xsl:value-of select="./@n"/>
-                    </a>
-                    </dd>
-                </xsl:for-each>
-            </xsl:if>
-        </dl>
+                            </dd>
+                        </xsl:if>
+                    </xsl:if>
+                    <xsl:if test="./tei:death/tei:date">
+                        <dt>gestorben</dt>
+                        <dd>
+                            <xsl:value-of select="./tei:death/tei:date"/>
+                        </dd>
+                        <xsl:if test="./tei:death/tei:settlement">
+                            <dd>
+                                <a href="{replace(./tei:death/tei:settlement/@key, '#', '')||'.html'}">
+                                    <xsl:value-of select="./tei:death/tei:settlement/tei:placeName"></xsl:value-of>
+                                </a>
+                            </dd>
+                        </xsl:if>
+                    </xsl:if>
+                    <xsl:if test="./tei:idno">
+                        <dt>Identifiers</dt>
+                        <xsl:for-each select="./tei:idno">
+                            <dd>
+                                <xsl:choose>
+                                    <xsl:when test="starts-with(./text(), 'http')">
+                                        <a href="{./text()}">
+                                            <xsl:value-of select="."/>
+                                        </a>
+                                    </xsl:when>
+                                    <xsl:otherwise>
+                                        <xsl:value-of select="."/>
+                                    </xsl:otherwise>
+                                </xsl:choose>
+                            </dd>
+                        </xsl:for-each>
+                    </xsl:if>
+                    <xsl:if test="./tei:listBibl/tei:bibl">
+                        <dt>Autor*in von Werken</dt>
+                        <xsl:for-each select="./tei:listBibl/tei:bibl[@corresp]">
+                            <dd>
+                                <a href="{replace(@corresp, '#', '')||'.html'}">
+                                <xsl:value-of select="./@n"/>
+                            </a>
+                            </dd>
+                        </xsl:for-each>
+                    </xsl:if>
+                </dl>
+            </div>
+            <div class="col-lg-6">
+                <xsl:choose>
+                    <xsl:when test="./tei:figure">
+                        <figure class="figure">
+                            <img src="{./tei:figure/tei:graphic/@url}"
+                                class="d-block mx-lg-auto img-fluid"
+                                alt="{'Porträt'||@n}" width="400" height="600"
+                                loading="lazy"/>
+                            <figcaption class="pt-3 figure-caption"><xsl:value-of select="./tei:figure/tei:ab[@type='publisher']"/></figcaption>
+                        </figure>
+                    </xsl:when>
+                    <xsl:otherwise>
+                        <img src="vendor/bootstrap-icons/icons/person-square.svg"
+                            class="d-block mx-lg-auto img-fluid"
+                            alt="Kein Bild vorhanden" width="200"/>
+                    </xsl:otherwise>
+                </xsl:choose>
+            </div>
+        </div>
     </xsl:template>
     
     <xsl:template match="tei:place" name="place_detail">
