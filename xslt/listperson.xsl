@@ -100,10 +100,10 @@
                                         <td>
                                             <xsl:choose>
                                                 <xsl:when test="./tei:figure">
-                                                    <i class="bi bi-check2 text-success" aria-hidden="true"><span class="visually-hidden">Bild vorhanden</span></i>
+                                                    <i class="bi bi-check2 text-success" aria-hidden="true"><span class="visually-hidden">Ja, Bild vorhanden</span></i>
                                                 </xsl:when>
                                                 <xsl:otherwise>
-                                                    <i class="bi bi-x-lg text-danger" aria-hidden="true"><span class="visually-hidden">Kein Bild vorhanden</span></i>
+                                                    <i class="bi bi-x-lg text-danger" aria-hidden="true"><span class="visually-hidden">Nein, kein Bild vorhanden</span></i>
                                                 </xsl:otherwise>
                                             </xsl:choose>
                                         </td>
