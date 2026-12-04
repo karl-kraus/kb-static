@@ -13,6 +13,7 @@
     <xsl:import href="./partials/blockquote.xsl"/>
     <xsl:import href="./partials/zotero.xsl"/>
     <xsl:import href="./partials/datatables_import.xsl"/>
+    <xsl:import href="./partials/gnd_disclaimer.xsl"/>
     <xsl:output encoding="UTF-8" media-type="text/html" method="html" version="5.0" indent="yes" omit-xml-declaration="yes"/>
 
     <xsl:template match="/">
@@ -50,6 +51,7 @@
                     </nav>
                     <div class="container">                        
                         <h1 class="display-5 text-center"><xsl:value-of select="$doc_title"/></h1>
+                        <xsl:call-template name="bioDisclaimer"/>
                         <div id="custom-info-box" class="text-muted small text-center"></div>
                         
                         <table id="myTable" class="table table-striped">
@@ -144,9 +146,10 @@
                                 </ol>
                             </nav>
                             <div class="container">
-                                <h1>
+                                <h1 class="text-center">
                                     <xsl:value-of select="$name"/>
                                 </h1>
+                                <xsl:call-template name="bioDisclaimer"/>
                                 <xsl:call-template name="person_detail"/>
                                 <div class="text-center p-4">
                                     <xsl:call-template name="blockquote">

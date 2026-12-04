@@ -261,7 +261,6 @@
     </xsl:template>
 
     <xsl:template match="tei:person" name="person_detail">
-
         <dl>
             <xsl:if test="./tei:occupation">
                 <dt>Tätigkeiten</dt>
