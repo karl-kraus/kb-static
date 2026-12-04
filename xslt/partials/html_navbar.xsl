@@ -60,6 +60,9 @@
                                     <li>
                                         <a class="dropdown-item" href="network.html">Netzwerk</a>
                                     </li>
+                                    <li>
+                                        <a class="dropdown-item" href="faces.html">Gesichter</a>
+                                    </li>
                                 </ul>
                             </li>
                         </ul>
