@@ -62,17 +62,22 @@ for (const [x, cur_data] of Object.entries(data)) {
     linkIcon.setAttribute('aria-hidden', 'true')
     headingLink.append(linkIcon)
     heading.append(headingLink)
+    let downloadLink = document.createElement('a')
+    downloadLink.href = URL.createObjectURL(new Blob([JSON.stringify(cur_data)], { type: 'application/json' }))
+    downloadLink.download = `${x}.json`
+    downloadLink.title = `${titles[x]} als JSON herunterladen`
+    downloadLink.setAttribute('aria-label', `${titles[x]} als JSON herunterladen`)
+    downloadLink.classList.add('text-muted', 'ms-2', 'fs-5')
+    let downloadIcon = document.createElement('i')
+    downloadIcon.classList.add('bi', 'bi-download')
+    downloadIcon.setAttribute('aria-hidden', 'true')
+    downloadLink.append(downloadIcon)
+    heading.append(downloadLink)
     let button = document.createElement('button')
     button.textContent = "Zoom zurücksetzen"
     button.id = `${x}-resetButton`
     button.classList.add(...button_classes)
     container.append(heading)
-    if (x === 'authorGender') {
-        let note = document.createElement('p')
-        note.textContent = 'Die biographischen Daten stammen aus der GND'
-        note.classList.add('text-center')
-        container.append(note)
-    }
     container.append(button)
     container.append(canvas)
     const datasets = x === 'authorsPerDecade'

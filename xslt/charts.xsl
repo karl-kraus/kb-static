@@ -10,6 +10,7 @@
     <xsl:import href="./partials/html_footer.xsl"/>
     <xsl:import href="./partials/blockquote.xsl"/>
     <xsl:import href="./partials/zotero.xsl"/>
+    <xsl:import href="./partials/gnd_disclaimer.xsl"/>
     <xsl:output encoding="UTF-8" media-type="text/html" method="html" version="5.0" indent="yes" omit-xml-declaration="yes"/>
     
     <xsl:param name="production"></xsl:param>
@@ -42,9 +43,10 @@
                         </ol>
                     </nav>
                     <div class="container">                        
-                        <h1>
+                        <h1 class="text-center">
                             <xsl:value-of select="$doc_title"/>
                         </h1>
+                        <xsl:call-template name="bioDisclaimer"/>
                        <div id="chartCanvas"/>
                        <div class="text-center p-4">
                             <xsl:call-template name="blockquote">
