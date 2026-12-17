@@ -2,6 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
     xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tei="http://www.tei-c.org/ns/1.0"
     version="2.0" exclude-result-prefixes="xsl tei xs">
+    <xsl:import href="hi.xsl"/>
     <xsl:template match="tei:bibl" name="bibl_detail">
         <div class="row flex-lg-row">
             <div class="col-lg-6">
@@ -200,12 +201,6 @@
                 </dl>
             </div>
         </div>
-    </xsl:template>
-
-    <xsl:template match="tei:hi[@rendition='#italic']">
-        <span class="fst-italic">
-            <xsl:apply-templates/>
-        </span>
     </xsl:template>
 
     <xsl:template match="tei:org" name="org_detail">
