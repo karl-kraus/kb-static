@@ -147,7 +147,7 @@ def generate_quote(bibl: ET.Element) -> str:
         if authors:
             citation += f"{authors}. "
 
-        citation += f'"{title_a}." {title_j}'
+        citation += f"„{title_a}.“ {title_j}"
 
         if num:
             citation += f" {num}"
@@ -177,7 +177,7 @@ def generate_quote(bibl: ET.Element) -> str:
         if authors_a:
             citation += f"{authors_a}. "
 
-        citation += f'"{title_a}." In: '
+        citation += f"„{title_a}.“ In: "
 
         if authors_m:
             citation += f"{authors_m}: "
